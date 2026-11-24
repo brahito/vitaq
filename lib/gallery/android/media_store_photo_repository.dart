@@ -5,7 +5,7 @@ import '../photo.dart';
 import '../photo_repository.dart';
 
 /// Álbum "VitaQ" de la galería de Android (Pictures/VitaQ), vía MediaStore.
-/// El lado nativo está en android/app/src/main/kotlin/com/vtq/app/PhotoGalleryChannel.kt.
+/// El lado nativo está en android/app/src/main/kotlin/com/brahito/vitaq/PhotoGalleryChannel.kt.
 class MediaStorePhotoRepository implements PhotoRepository {
   static const _channel = MethodChannel('vtq/gallery');
 

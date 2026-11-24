@@ -16,7 +16,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.vtq.app"
+    namespace = "com.brahito.vitaq"
     compileSdk = 37
     ndkVersion = "30.0.16248370"
 
@@ -26,7 +26,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.vtq.app"
+        applicationId = "com.brahito.vitaq"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -46,6 +46,16 @@ android {
             storeFile = keystoreProperties["storeFile"]?.let { file(it) }
             storePassword = keystoreProperties["storePassword"] as String?
         }
+    }
+
+    // El .aab (`flutter build appbundle`) es solo para Google Play: le aplica
+    // src/play/AndroidManifest.xml, que quita la auto-actualización por APK
+    // (Play no la permite). La APK de GitHub Releases no cambia.
+    val buildingPlayBundle = gradle.startParameter.taskNames.any {
+        it.contains("bundle", ignoreCase = true)
+    }
+    if (buildingPlayBundle) {
+        sourceSets.getByName("release").manifest.srcFile("src/play/AndroidManifest.xml")
     }
 
     buildTypes {

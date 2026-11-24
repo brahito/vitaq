@@ -1,4 +1,4 @@
-package com.vtq.app
+package com.brahito.vitaq
 
 import android.content.ContentUris
 import android.content.ContentValues
