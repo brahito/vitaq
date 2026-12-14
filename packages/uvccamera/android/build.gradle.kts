@@ -15,6 +15,8 @@ android {
 
     defaultConfig {
         minSdk = 21
+        // VTQ: sin esto el build release (R8) rompe la librería nativa.
+        consumerProguardFiles("consumer-rules.pro")
     }
 
     // VTQ: la librería nativa (libusb/libuvc/libUVCCamera de org.uvccamera:lib 0.0.13)
