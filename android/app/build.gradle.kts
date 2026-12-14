@@ -49,6 +49,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Se instala junto a la app publicada (com.vtq.app) sin reemplazarla.
+            applicationIdSuffix = ".dev"
+        }
         release {
             // Todas las APKs publicadas deben firmarse con la MISMA clave;
             // si no, Android rechaza la actualización.

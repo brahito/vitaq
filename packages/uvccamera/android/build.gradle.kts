@@ -17,6 +17,11 @@ android {
         minSdk = 21
     }
 
+    // VTQ: la librería nativa (libusb/libuvc/libUVCCamera de org.uvccamera:lib 0.0.13)
+    // vive en native/ con una corrección para controladores USB MediaTek.
+    // Las .so ya compiladas están en src/main/jniLibs; para recompilarlas:
+    // native/build_native.ps1 (necesita el NDK). Así la app se compila sin NDK.
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -25,7 +30,6 @@ android {
 
 dependencies {
     implementation("androidx.annotation:annotation:1.9.1")
-    implementation("org.uvccamera:lib:$version") // NOTE: Use org.uvccamera:lib of the same version as the plugin.
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.mockito:mockito-core:5.0.0")
 }
